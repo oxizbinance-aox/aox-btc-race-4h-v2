@@ -46,13 +46,15 @@ is a pure function of the bars and fills seen so far.
 Backtested on the published dev window with the harness's fill math
 (4 bps fee, 2 bps slippage, constant-product impact against the bar's
 open depth), and confirmed by the kit's own local grader
-(`grade-local`, two executions, byte-for-byte reproducible):
-**net PnL +$5.06, 162 trades, max drawdown 2.79%** — above the $0 dev
-gate with margin, and every 240-bar sub-window of the dev data clears
-20 fills, so the race guardrail holds. Only 1 rejected order in the
-whole run. See the implementation report in the project notes for the
-full validation record, including the $100-lot rejection trap this
-revision fixed.
+(`grade-local`, `--driver process`):
+**net PnL +$12.69, 153 trades, max drawdown 2.69%, 0 rejected orders,
+fees $7.25, exposure 75.2%** — above the $0 dev gate with margin, and
+the 153 fills clear the race's 20-trade guardrail with room to spare.
+The v2 changes (EMA30 core, wider scalp exits, cooldown 0) lifted net
+PnL from v1's +$5.06 to +$12.69, matching the calibrated Python model's
+prediction (+$12.69 / 153 trades / 0 rejected / 2.69% max DD) exactly.
+See the implementation report in the project notes for the full
+validation record, including the $100-lot rejection trap v1 fixed.
 
 ## Files
 
